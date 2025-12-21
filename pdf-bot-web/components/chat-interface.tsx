@@ -9,12 +9,13 @@ import { cn } from '@/lib/utils'; // Not strictly needed if classes are standard
 interface ChatInterfaceProps {
     pdfText: string;
     onReset: () => void;
+    backendUrl: string;
 }
 
-export default function ChatInterface({ pdfText, onReset }: ChatInterfaceProps) {
+export default function ChatInterface({ pdfText, onReset, backendUrl }: ChatInterfaceProps) {
     const { messages, sendMessage, status, error, regenerate } = useChat({
         transport: new DefaultChatTransport({
-            api: '/api/chat',
+            api: backendUrl,
             body: {
                 context: pdfText,
             },

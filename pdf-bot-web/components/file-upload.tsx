@@ -6,9 +6,10 @@ import { cn } from '@/lib/utils';
 
 interface FileUploadProps {
     onUploadSuccess: (text: string) => void;
+    backendUrl: string;
 }
 
-export default function FileUpload({ onUploadSuccess }: FileUploadProps) {
+export default function FileUpload({ onUploadSuccess, backendUrl }: FileUploadProps) {
     const [isDragging, setIsDragging] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [isUploading, setIsUploading] = useState(false);
@@ -42,7 +43,7 @@ export default function FileUpload({ onUploadSuccess }: FileUploadProps) {
             const formData = new FormData();
             formData.append('file', file);
 
-            const response = await fetch('/api/upload', {
+            const response = await fetch(backendUrl, {
                 method: 'POST',
                 body: formData,
             });
